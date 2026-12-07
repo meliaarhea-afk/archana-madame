@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archana Madame | Create Your Gift</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+    .builder { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; text-align: left; }
+    .bar { height: 3px; background: var(--grey); margin-bottom: 30px; }
+    .bar div { height: 100%; background: var(--red); transition: width 0.5s; }
+    .step { display: none; }
+    .step.on { display: block; animation: fadeIn 0.6s; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .tile input { position: absolute; opacity: 0; }
+    .tile span { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 90px; padding: 10px; border: 1px solid var(--grey); cursor: pointer; transition: 0.3s; }
+    .tile input:checked + span { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+    .field { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid var(--grey); background: white; }
+    .builder button { border: 0; margin-right: 8px; }
+    .preview { background: #efeadb; padding: 30px; text-align: center; position: sticky; top: 100px; align-self: start; }
+    .box { width: 220px; height: 160px; margin: 50px auto 20px; position: relative; background: var(--box); box-shadow: 0 20px 30px #0004; transition: 0.5s; }
+    .box::before { content: ''; position: absolute; left: 95px; width: 30px; height: 100%; background: var(--ribbon); }
+    .bow { position: absolute; top: -34px; left: 70px; width: 80px; height: 34px; background: var(--ribbon); clip-path: polygon(0 0, 50% 70%, 100% 0, 100% 100%, 50% 70%, 0 100%); }
+    .label { position: absolute; bottom: 18px; left: 10px; right: 10px; background: white; color: var(--maroon); padding: 4px; font-style: italic; overflow: hidden; }
+    .chips span { display: inline-block; border: 1px solid var(--maroon); border-radius: 20px; padding: 3px 12px; margin: 3px; font-size: 0.85rem; }
+    @media (max-width: 768px) {
+      .builder { grid-template-columns: 1fr; }
+      .preview { position: static; }
+    }
+  </style>
+</head>
+<body class="inner">
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ARCHANA MADAME</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="text-center">Create Your Gift</h1>
+    <div class="builder">
+
+      <form id="form">
+        <div class="bar"><div id="progress"></div></div>
+
+        <div class="step"><h2>1. What's the occasion?</h2><div class="tiles" id="occasion"></div></div>
+        <div class="step"><h2>2. Pick your box</h2><div class="tiles" id="box"></div></div>
+        <div class="step"><h2>3. Fill it up</h2><div class="tiles" id="items"></div></div>
+        <div class="step"><h2>4. Choose a ribbon</h2><div class="tiles" id="ribbon"></div></div>
+        <div class="step">
+          <h2>5. Final touches</h2>
+          <input class="field" id="tag" maxlength="20" placeholder="Name on the gift tag">
+          <input class="field" id="qty" type="number" min="1" placeholder="How many hampers?" required>
+          <input class="field" id="date" type="date" aria-label="Date needed" required>
+          <input class="field" id="city" placeholder="Delivery city" required>
+          <input class="field" id="customer" placeholder="Your name" required>
+          <textarea class="field" id="note" placeholder="Budget or special requests"></textarea>
+        </div>
+
+        <button type="button" id="back" class="btn-brand">Back</button>
+        <button type="button" id="next" class="btn-brand">Next</button>
+        <button type="submit" id="send" class="btn-brand">Get My Quote</button>
+      </form>
+
+      <aside class="preview" id="preview">
+        <h3>Your Hamper</h3>
+        <div class="box"><div class="bow"></div><div class="label" id="label"></div></div>
+        <p id="summary"></p>
+        <div class="chips" id="chips"></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Edit your options here
+    const options = {
+      occasion: ['Wedding', 'Corporate', 'Festive', 'Birthday', 'Baby Shower', 'Merchandise'],
+      box: ['Maroon Velvet', 'Ivory Keepsake', 'Wooden Trunk', 'Woven Basket'],
+      items: ['Scented Candle', 'Artisan Chocolates', 'Dry Fruits', 'Silver Keepsake', 'Perfume', 'Journal and Pen', 'Gourmet Tea', 'Fresh Flowers', 'Custom Mug'],
+      ribbon: ['Gold', 'Ivory', 'Red', 'Silver']
+    };
+    const colours = {
+      'Maroon Velvet': '#38000A', 'Ivory Keepsake': '#FFFFE3', 'Wooden Trunk': '#7a4a28', 'Woven Basket': '#c89b63',
+      'Gold': '#c9a24b', 'Ivory': '#f5edcf', 'Red': '#4D1717', 'Silver': '#b8b8b8'
+    };
+
+    const get = id => document.getElementById(id);
+
+    for (const key in options) {
+      const type = key === 'items' ? 'checkbox' : 'radio';
+      get(key).innerHTML = options[key].map((name, i) =>
+        `<label class="tile"><input type="${type}" name="${key}" value="${name}" ${type === 'radio' && i === 0 ? 'checked' : ''}><span>${name}</span></label>`
+      ).join('');
+    }
+
+    const picked = key => [...document.querySelectorAll(`input[name="${key}"]:checked`)].map(i => i.value);
+
+    function update() {
+      get('preview').style.setProperty('--box', colours[picked('box')[0]]);
+      get('preview').style.setProperty('--ribbon', colours[picked('ribbon')[0]]);
+      get('label').textContent = get('tag').value || 'With love';
+      get('summary').textContent = `${picked('occasion')[0]} · ${picked('box')[0]}`;
+      get('chips').innerHTML = picked('items').map(item => `<span>${item}</span>`).join('');
+    }
+
+    const steps = document.querySelectorAll('.step');
+    let step = 0;
+
+    function showStep() {
+      steps.forEach((s, i) => s.classList.toggle('on', i === step));
+      get('progress').style.width = (step + 1) * 20 + '%';
+      get('back').classList.toggle('d-none', step === 0);
+      get('next').classList.toggle('d-none', step === 4);
+      get('send').classList.toggle('d-none', step !== 4);
+    }
+
+    get('next').onclick = () => { step++; showStep(); };
+    get('back').onclick = () => { step--; showStep(); };
+    get('form').oninput = update;
+
+    get('form').onsubmit = e => {
+      e.preventDefault();
+      const text = `Hi, I'd like a quote for a hamper.
+Name: ${get('customer').value}
+Occasion: ${picked('occasion')[0]}
+Box: ${picked('box')[0]}
+Items: ${picked('items').join(', ') || 'Please suggest'}
+Ribbon: ${picked('ribbon')[0]}
+Name tag: ${get('tag').value || '-'}
+Quantity: ${get('qty').value}
+Date needed: ${get('date').value}
+City: ${get('city').value}
+Notes: ${get('note').value || '-'}`;
+      window.location.href = `https://wa.me/919840065840?text=${encodeURIComponent(text)}`;
+    };
+
+    update();
+    showStep();
+  </script>
+</body>
+</html>

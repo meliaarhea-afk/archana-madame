@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archana Madame | Services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="inner">
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ARCHANA MADAME</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container text-center">
+    <h1>Our Services</h1><a href="create.html" class="btn-brand mt-0 mb-3">Create Your Gift</a>
+    
+
+    <div class="scene">
+      <div class="ring">
+        <figure style="--i:0" data-title="Corporate Gifting" data-text="Polished gifts for clients, teams and events."><img src="images/corporate.png" alt="Corporate gifting"></figure>
+        <figure style="--i:1" data-title="Wedding Hampers" data-text="Elegant hampers for guests and families."><img src="images/wedding.png" alt="Wedding hampers"></figure>
+        <figure style="--i:2" data-title="Festive Gifting" data-text="Curated boxes for Diwali, Christmas and more."><img src="images/festive.png" alt="Festive gifting"></figure>
+        <figure style="--i:3" data-title="Custom Gifts" data-text="Personalised pieces made around your idea."><img src="images/custom.png" alt="Custom gifts"></figure>
+        <figure style="--i:4" data-title="Merchandise Gifting" data-text="Branded merchandise for your business."><img src="images/merchandise.png" alt="Merchandise gifting"></figure>
+      </div>
+    </div>
+
+    <h2 id="title">Corporate Gifting</h2>
+    <p id="text">Polished gifts for clients, teams and events.</p>
+    <button id="prev" class="arrow" aria-label="Previous">&larr;</button>
+    <button id="next" class="arrow" aria-label="Next">&rarr;</button>
+    <br>
+    <a href="contact.html" class="btn-brand">Enquire Now</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const ring = document.querySelector('.ring');
+    const cards = ring.querySelectorAll('figure');
+    let current = 0;
+
+    function show() {
+      const front = ((current % 5) + 5) % 5;
+      ring.style.setProperty('--turn', current * -72 + 'deg');
+      cards.forEach((card, i) => card.classList.toggle('active', i === front));
+      document.getElementById('title').textContent = cards[front].dataset.title;
+      document.getElementById('text').textContent = cards[front].dataset.text;
+    }
+
+    document.getElementById('next').onclick = () => { current++; show(); };
+    document.getElementById('prev').onclick = () => { current--; show(); };
+
+    show();
+  </script>
+</body>
+</html>
